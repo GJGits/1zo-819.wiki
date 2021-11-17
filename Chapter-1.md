@@ -12,9 +12,20 @@ To create and run Java programs a *Java Development Kit* (JDK) is needed. This k
 
 - **javadoc**: command for generating documentation. ([The javadoc tool](https://www.oracle.com/it/technical-resources/articles/java/javadoc-tool.html)).
 
-## The main method
 
 ## Classes
+
+Usually a Java class is defined in its own java file and it is declared as public. Java, anyway, does not require a class to be public. A class like the following one 
+
+```
+class Person {
+
+}
+```
+
+will be created with a _package_ scope. It is possible also to define more classes inside a java file, the only constraint is that if a java file contains a public class its name must be the same of the file and it can be the only public class declared into that file.
+
+## The main method
 
 ## Packages
 
