@@ -15,17 +15,11 @@ To create and run Java programs a *Java Development Kit* (JDK) is needed. This k
 
 ## Classes
 
-Usually a Java class is defined in its own java file and it is declared as public. Java, anyway, does not require a class to be public. A class like the following one 
-
-```
-class Person {
-
-}
-```
-
-will be created with a _package_ scope. It is possible also to define more classes inside a java file, the only constraint is that if a java file contains a public class its name must be the same of the file and it can be the only public class declared into that file.
+Usually a Java class is defined in its own java file and it is declared as public. Java, anyway, does not require a class to be public (it can be public or package). It is possible also to define more classes inside a java file, the only constraint is that if a java file contains a public class its name must be the same of the file and it can be the only public class declared into that file. Almost all modifiers are allowed in a class definition, the only two exceptions are: **static** and **private**. [Code examples to check the rules mentioned above](https://github.com/GJGits/1zo-819/tree/main/chapter1/c11), every file into this folder can be compiled with the command: `javac <filename>`.
 
 ## The main method
+
+The entry point for every java application is the **main** method that is invoked by the JVM after the startup process. This method must be unique inside a program (even though the compiler does not make this check) and it signature has some constraint that are meant to be followed otherwise the JVM cannot start the program. 
 
 ## Packages
 
