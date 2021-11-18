@@ -38,7 +38,7 @@ This second approach is possible because of the [single-file source code](https:
 
 ## Packages
 
-Java classes are grouped into packages and the import statement tells the compiler which package to look in to find a class. Package names are hierarchical and they have some conventions. Package names that begin with *java* or *javax* come with the JDK if a package instead starts in another way it should be a third-party library and its name should be in a url reverse order, so a package name like com.google.whatever tell us that it comes from google.com. Hierarchy in packages is expressed through the "." character, in the previous example google is a *child package* of come and whatever is a child package of google. In a filesystem this hierarchy is expressed as a directory hierarchy, the previous example will produce something like this:
+Java classes are grouped into packages and the import statement tells the compiler which package to look in to find a class. Package names are hierarchical and they have some conventions. Package names that begin with *java* or *javax* come with the JDK if a package instead starts in another way it should be a third-party library and its name should be in a url reverse order, so a package name like com.google.whatever tell us that it comes from google.com. Hierarchy in packages is expressed through the "." character, in the previous example google is a *child package* of com and whatever is a child package of google. In a filesystem this hierarchy is expressed as a directory hierarchy, the previous example will produce something like this:
 
 ```
  - com
@@ -47,6 +47,17 @@ Java classes are grouped into packages and the import statement tells the compil
 
 ```
 
-Naming a package alphanumeric and -_ characters are allowed and the "." character must be used to represent the hierarchy. 
+Naming a package alphanumeric and -_ characters are allowed and the "." character must be used to represent the hierarchy. Classes in the same package can be imported together with a single import statement using the wildcard * . This is a shortcut to include all classes inside a package. There are two important aspects to know of this shortcut:
+
+ - it makes all classes inside available to the caller but the same it does not apply to the sub-packages. Let's say that there is a package `a.b.c`, using `import a.*` will make all classes inside b available but not the ones inside c.
+- it does not load all classes inside that package, the compiling figures out what is needed so this call does not slow down program execution.
+
+Using imports in a java program can lead in three cases of **redundancy**:
+
+ - `import java.lang.*;`: java.lang is a special package that is imported by default, this is the reason why it is possible to use `System` without to need to importing it
+ - `import java.lang.*; import java.lang.System`: as said before System is included into java.lang so importing it a second time is redundant.
+ - import a class in the same package of the class that tries to import it: java always looks into the current package to find the definition of the class.
+
+One source of trouble with packages and imports are **naming conflicts** a situation on which a compiler cannot understand what class is meant to be used. A classic example is the Date class that is present both in java.util and java.sql packages. If these two imports are present and the Date class is used as a field or in a method it can lead to compilation errors.
 
 ## JARs
