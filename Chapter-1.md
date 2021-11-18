@@ -45,6 +45,8 @@ Java classes are grouped into packages and the import statement tells the compil
  |-- google
    |-- whatever
 
+```
+
 Naming a package alphanumeric and -_ characters are allowed and the "." character must be used to represent the hierarchy. 
 
 ## JARs
