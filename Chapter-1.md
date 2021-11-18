@@ -19,8 +19,32 @@ Usually a Java class is defined in its own java file and it is declared as publi
 
 ## The main method
 
-The entry point for every java application is the **main** method that is invoked by the JVM after the startup process. This method must be unique inside a program (even though the compiler does not make this check) and it signature has some constraint that are meant to be followed otherwise the JVM cannot start the program. 
+The entry point for every java application is the **main** method that is invoked by the JVM after the startup process. This method must be unique inside a program (even though the compiler does not make this check) and it signature has some constraint that are meant to be followed otherwise the JVM cannot start the program. It is possible to find code snippets for main [here](https://github.com/GJGits/1zo-819/tree/main/chapter1/c12). To compile and run these examples the possible approaches are:
+
+1)
+
+```
+ javac <filename>
+ java <classname>
+```
+
+2)
+
+```
+java <classname>
+```
+
+This second approach is possible because of the [single-file source code](https://openjdk.java.net/jeps/330) feature. As for every language main method it is possible to pass arguments to the program via command line. As the main method signature suggests these arguments are treated as String no matter the intrinsic value of the parameter, for example a value equals to one will be converted in a string containing the "1" character. Parameters in the command line are space separated, for this reason it is necessary to wrap single values containing space into double quotes. For instance to pass the value Jhon Doe as a single value we should issue the command: `java <classname> "Jhon Doe"`. In java unlike other languages the first parameter (args[0]) is the first element given by the command line and not the program name.
 
 ## Packages
+
+Java classes are grouped into packages and the import statement tells the compiler which package to look in to find a class. Package names are hierarchical and they have some conventions. Package names that begin with *java* or *javax* come with the JDK if a package instead starts in another way it should be a third-party library and its name should be in a url reverse order, so a package name like com.google.whatever tell us that it comes from google.com. Hierarchy in packages is expressed through the "." character, in the previous example google is a *child package* of come and whatever is a child package of google. In a filesystem this hierarchy is expressed as a directory hierarchy, the previous example will produce something like this:
+
+```
+ - com
+ |-- google
+   |-- whatever
+
+Naming a package alphanumeric and -_ characters are allowed and the "." character must be used to represent the hierarchy. 
 
 ## JARs
