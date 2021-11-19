@@ -58,6 +58,6 @@ Using imports in a java program can lead in three cases of **redundancy**:
  - `import java.lang.*; import java.lang.System`: as said before System is included into java.lang so importing it a second time is redundant.
  - import a class in the same package of the class that tries to import it: java always looks into the current package to find the definition of the class.
 
-One source of trouble with packages and imports are **naming conflicts** a situation on which a compiler cannot understand what class is meant to be used. A classic example is the Date class that is present both in java.util and java.sql packages. If these two imports are present and the Date class is used as a field or in a method it can lead to compilation errors. So far the code examples shown has been in the **default package**, this a special and unnamed package that should be used for small tests only.
+One source of trouble with packages and imports are **naming conflicts** a situation on which a compiler cannot understand what class is meant to be used. A classic example is the Date class that is present both in java.util and java.sql packages. If these two imports are present and the Date class is used as a field or in a method it can lead to compilation errors. So far the code examples shown has been in the **default package**, this a special and unnamed package that should be used for small tests only. [Code snippets here](https://github.com/GJGits/1zo-819/tree/main/chapter1/c13).
 
 ## JARs
