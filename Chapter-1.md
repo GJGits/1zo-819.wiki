@@ -74,5 +74,5 @@ jar --create --verbose --file myJarFile.jar .
 Both of the previous commands produce the same result, they differ just for a matter of syntax. It is possible also to provide a directory instead of using the current one:
 
 ```
-jar -cvf myJarFile.jar -C outputDirectory .
+jar -cvf myJarFile.jar -C <list of space separated input here>
 ```
