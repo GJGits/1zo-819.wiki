@@ -61,3 +61,18 @@ Using imports in a java program can lead in three cases of **redundancy**:
 One source of trouble with packages and imports are **naming conflicts** a situation on which a compiler cannot understand what class is meant to be used. A classic example is the Date class that is present both in java.util and java.sql packages. If these two imports are present and the Date class is used as a field or in a method it can lead to compilation errors. So far the code examples shown has been in the **default package**, this a special and unnamed package that should be used for small tests only. [Code snippets here](https://github.com/GJGits/1zo-819/tree/main/chapter1/c13).
 
 ## JARs
+
+From the [Oracle documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/jar/jarGuide.html): "*JAR stands for Java ARchive. It's a file format based on the popular ZIP file format and is used for aggregating many files into one. Although JAR can be used as a general archiving tool, the primary motivation for its development was so that Java applets and their requisite components (.class files, images and sounds) can be downloaded to a browser in a single HTTP transaction, rather than opening a new connection for each piece. JAR consists of a zip archive, as defined by PKWARE, containing a manifest file and potentially signature files, as defined in the [JAR File Specification](https://docs.oracle.com/javase/8/docs/technotes/guides/jar/jar.html).*". The simplest commands to create a JAR starting from files in the current directory are:
+
+
+
+```
+jar -cvf myJarFile.jar .
+jar --create --verbose --file myJarFile.jar .
+```
+
+Both of the previous commands produce the same result, they differ just for a matter of syntax. It is possible also to provide a directory instead of using the current one:
+
+```
+jar -cvf myJarFile.jar -C outputDirectory .
+```
