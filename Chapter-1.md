@@ -76,3 +76,5 @@ Both of the previous commands produce the same result, they differ just for a ma
 ```
 jar -cvf myJarFile.jar -C <list of space separated input here>
 ```
+
+Here [code snippets](https://github.com/GJGits/1zo-819/tree/main/chapter1/c14).
