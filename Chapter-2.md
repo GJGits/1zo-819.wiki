@@ -1,0 +1,9 @@
+## Objects
+
+To create an instance of a class it is mandatory to use the `new` keyword using the following syntax:
+
+```
+Aclass ref = new Aclass(<constructor arguments here...>);
+```
+
+this statement invokes one constructor of `AClass` (the one that matches the signature of provided arguments), allocates memory in the heap for the new object and return a reference (a pointer) to that object that will be stored into the `ref` variable. A class can provide several constructors, each one with a different signature, anyway the compiler is capable to provide the default construct (a do nothing constructor) if the class does not provide one. Every class can declare fields, these can be references to objects or they can be primitive variables. References as said before hold a pointer for an object, a primitive type (basically numbers and char types) hold directly a value. A field can be either an **instance variable** if it belongs to an instance of an object or it can be a **class variable** if it belongs to the class. A variable whatever it is an instance or a class variable has a scope. By default java assumes a **package scope**. When using the default scope a variable is directly accessible from the outside (from another class/interface/...) if this other component is in the same package of the class. Other possible scopes are **public** in this case a variable can be directly accessed by everywhere in the code, **private** to make the variable directly accessible only from the class itself and **protected**, in this case a variable can be directly used from every object that inherits from the class (besides of course the class itself). To make a private variable accessible from the outside it is possible to use a **getter** method that has to have a `public` scope, the same to change the value of the variable from the outside, in this case the class should provide a **setter** method.
