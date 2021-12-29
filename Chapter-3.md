@@ -1,4 +1,4 @@
-## Types of Operators
+## Operators
 
 A java operator is a symbol that can indicate a function to apply to variables, values, literals referred to as operands. In the java language there are three types of operators:
 
@@ -65,3 +65,17 @@ Operators have different precedence, this means that if different operators appe
 | &&             | Short-circuit `AND` is true only if both values are true                                                                                                        | If the left side is false the right side will not be evaluated                                                                                                                                                         |
 | \|\|           | Short-circuit `OR` is true if one of the values is true                                                                                                         | If the left side is true the right side will not be evaluated                                                                                                                                                          |
 
+**ternary operator table summary**
+
+| Operator                                 | Description                                                                                      | Notes                                                                                                      |
+|------------------------------------------|--------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
+| boolean expression ? action a : action b | if the boolean expression is true than the action a is taken otherwise the action taken is the b | both actions must return a value and only the action taken will be executed, this can produce side effects |
+
+## Numeric promotion
+
+Dealing with operators and numbers is important to memorize the following rules
+
+ - if two values have different data types, java will automatically promote one of the values to the larger of the two data types
+ - if one of the values is integral and the other is floating-point, java will automatically promote the integral value to the floating-point value's data type
+ - smaller data types, namely, `byte`, `short` and `char`, are first promoted to `int` any time the're used with a java binary arithmetic operator, even if neither of the operands is `int`
+ - after all promotion has occurred and the operands have the same data type, the resulting value will have the same data type as its promoted operands
