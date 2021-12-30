@@ -27,7 +27,7 @@ in java programs the most used style is the `CamelCase`, anyway the important ru
  - instance and class variables have a default value that is 0 for numbers, false for booleans, null for objects and '\u0000' (NUL) for chars
  - local variables have not a default value
 
-Trying to use a variable before it is initialized leads to a compiler error, the compiler is indeed capable of spot a not initialized variable even in complex situations such as the ones where there are control statements.
+Trying to use a variable before it is initialized leads to a compiler error, the compiler is indeed capable of spot a not initialized variable even in complex situations such as the ones where there are control statements. ([Code snippets](https://github.com/GJGits/1zo-819/tree/main/chapter2/c22))
 
 ## The use of var
 
